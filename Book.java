@@ -114,6 +114,7 @@ public class Book {
     // [5] Override equals method to compare two book objects
     @Override
     public boolean equals(Object BOOK){
+        if (this == BOOK) return true;
         if(BOOK==null || getClass() != BOOK.getClass())
             return false;
 

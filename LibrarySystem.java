@@ -195,9 +195,14 @@ public class LibrarySystem {
                 for(int counter = 0; counter < 10; counter++){
                     if(booksList.get(bookIndex).equals(membersList.get(memberIndex).getBooksIssued()[counter])){
                         Book[] memberBooks = membersList.get(memberIndex).getBooksIssued();
-                        memberBooks[counter] = null;
+                        int numIssued = membersList.get(memberIndex).getNumBooksIssued();
+                        // shift left to fill the gap so there are no null slots before numBooksIssued
+                        for (int i = counter; i < numIssued - 1; i++) {
+                            memberBooks[i] = memberBooks[i + 1];
+                        }
+                        memberBooks[numIssued - 1] = null;
                         membersList.get(memberIndex).setBooksIssued(memberBooks);
-                        membersList.get(memberIndex).setNumBooksIssued(membersList.get(memberIndex).getNumBooksIssued()- 1);
+                        membersList.get(memberIndex).setNumBooksIssued(numIssued - 1);
                         booksList.get(bookIndex).setIssuedTo(null);
                         System.out.println("Book returned by member");
                         return true;
@@ -225,7 +230,9 @@ public class LibrarySystem {
                 System.out.println("Book Details For CPR "+cpr+" :");
                 for (int i =0; i<newMember.getNumBooksIssued();i++) {
                     Book newBook = newMember.getBooksIssued()[i];
-                    utils.printBookDetails(newBook);
+                    if (newBook != null) {
+                        utils.printBookDetails(newBook);
+                    }
                 }
             }
         }

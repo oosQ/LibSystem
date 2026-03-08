@@ -43,6 +43,10 @@ public class utils {
     }
 
     public static void printBookDetails(Book book) {
+        if (book == null) {
+            System.out.println("Book not found.");
+            return;
+        }
         System.out.println("Book Details :");
         System.out.println("Title : " + book.getTitle());
         System.out.println("Author 1 : " + book.getAuthor1());
