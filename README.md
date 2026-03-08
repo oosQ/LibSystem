@@ -58,12 +58,20 @@ src/ProjectItcs214/
 
 ## How to Run
 
-```bash
-# Compile
-javac src/ProjectItcs214/*.java
+> The folder **must** be named `ProjectItcs214` because of the Java package declaration.
 
-# Run
-java -cp src ProjectItcs214.LibraryMain
+```bash
+# 1 — Clone into a folder named ProjectItcs214
+git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git ProjectItcs214
+
+# 2 — Go one level up
+cd ..
+
+# 3 — Compile
+javac ProjectItcs214/*.java
+
+# 4 — Run
+java ProjectItcs214.LibraryMain
 ```
 
-Or open in **IntelliJ IDEA** and run `LibraryMain`.
+Or open in **IntelliJ IDEA** and run `LibraryMain` directly.
