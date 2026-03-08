@@ -3,40 +3,21 @@ package ProjectItcs214;
 import java.util.Scanner;
 public class LibraryMain {
     public static void main(String[] args) {
-
-        // Declare Scanner and Library System object
+        // [1] Declare Scanner and Library System object
         Scanner kbd = new Scanner(System.in);
         LibrarySystem library = new LibrarySystem();
 
-        // The Library Services Page
-        System.out.println("\n\t ~ Welcome To Library ~\n");
-        System.out.println("** Choose Service from the above list ** ");
-        System.out.println("- (1) adding book ");
-        System.out.println("- (2) deleting book ");
-        System.out.println("- (3) adding member ");
-        System.out.println("- (4) deleting member ");
-        System.out.println("- (5) checking if the book in the list ");
-        System.out.println("- (6) checking if the member in the list ");
-        System.out.println("- (7) issued book to member");
-        System.out.println("- (8) return book ");
-        System.out.println("- (9) print book details");
-        System.out.println("- (10) check if book issued by other member");
-        System.out.println("- (11) checking BookList if empty or not ");
-        System.out.println("- (12) checking MemberList if empty or not ");
-        System.out.println("- (13) checking BookList size ");
-        System.out.println("- (14) checking MemberList size ");
-        System.out.println("- (0) to exit the application ");
+        // [2] List Library Services
+        utils.printServiceList();
 
-        //ask the user to enter service number
+        // [3] Ask the user to enter service number
         int input;
         System.out.println("\n ~ Enter Service Num : ");
-        // create while loop
+
+        // [4] Switch case to perform the service that user want and loop until the user want to exit the application by entering 0
         boolean check = false;
-
         while (!check){
-
             input = kbd.nextInt();
-            // switch case of each service
             switch (input){
                 case 1:
                     System.out.println("Book title : ");
@@ -166,25 +147,9 @@ public class LibraryMain {
                     System.out.println("Please make sure you enter the correct number  !\n");
             }
             if (!check){
-                System.out.println();
-                System.out.println("** Choose Service from the above list ** ");
-                System.out.println("- (1) adding book ");
-                System.out.println("- (2) deleting book ");
-                System.out.println("- (3) adding member ");
-                System.out.println("- (4) deleting member ");
-                System.out.println("- (5) search for specific book ");
-                System.out.println("- (6) search for specific member ");
-                System.out.println("- (7) issued book to member");
-                System.out.println("- (8) return book ");
-                System.out.println("- (9) print book details");
-                System.out.println("- (10) check if book issued by other member");
-                System.out.println("- (11) checking BookList if empty or not ");
-                System.out.println("- (12) checking MemberList if empty or not ");
-                System.out.println("- (13) checking BookList size ");
-                System.out.println("- (14) checking MemberList size ");
-                System.out.println("- (0) to exit the application ");
+                utils.printServiceList2();
+                System.out.println("\n ~ Enter Service Num : ");
             }
-
         }
     }
 }

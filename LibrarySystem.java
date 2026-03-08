@@ -1,12 +1,14 @@
 package ProjectItcs214;
+
 import java.util.*;
 public class LibrarySystem {
+    // [1] Library system attributes
     private LinkedList<Book> booksList;
     private LinkedList<LibMember> membersList;
     private int booksListSize;
     private int membersListSize;
 
-    // Constructor for objects of class LibrarySystem
+    // [2] Constructor for objects of class LibrarySystem
     public LibrarySystem()
     {
         booksList = new LinkedList<>();
@@ -15,7 +17,7 @@ public class LibrarySystem {
         membersListSize = 0;
     }
 
-    //Add a new book to the list
+    // [3] Add a new book to the list
     public boolean addBook(Book newBook){
         if(isEmptyBooksList()){
             booksList.addLast(newBook);
@@ -36,7 +38,7 @@ public class LibrarySystem {
         }
     }
 
-    //Delete a book from the list if not issued by member
+    // [4] Delete a book from the list if not issued by member
     public boolean deleteBook(long accessionNumber){
         if(isEmptyBooksList()){
             System.out.println("The book list is empty");
@@ -60,7 +62,7 @@ public class LibrarySystem {
         }
     }
 
-    //Add a new member to the list
+    // [5] Add a new member to the list
     public boolean addMember(LibMember newMember){
         if(isEmptyMembersList()){
             membersList.addLast(newMember);
@@ -80,7 +82,7 @@ public class LibrarySystem {
         }
     }
 
-    //Remove a member from the list if member does not have a book issued
+    // [6] Remove a member from the list if member does not have a book issued
     public boolean deleteMember(long cpr){
         if(isEmptyMembersList()){
             System.out.println("The member list is empty");
@@ -104,7 +106,7 @@ public class LibrarySystem {
         }
     }
 
-    //Search and return book position in the list if empty -1 is returned
+    // [7] Search and return book position in the list if empty -1 is returned
     public int searchBook(long accessionNumber){
         if(isEmptyBooksList()){
             return -1;
@@ -118,7 +120,7 @@ public class LibrarySystem {
         }
     }
 
-    //Search and return member position in the list if empty -1 is returned
+    // [8] Search and return member position in the list if empty -1 is returned
     public int searchMember(long cpr){
         if(isEmptyMembersList()){
             return -1;
@@ -132,37 +134,37 @@ public class LibrarySystem {
         }
     }
 
-    //empty book list by linkedList size
+    // [9] Check if the book list is empty
     public boolean isEmptyBooksList(){
-       return booksListSize == 0;
+        return booksListSize == 0;
     }
 
-    //empty member list by linkedList size
+    // [10] Check if the member list is empty
     public boolean isEmptyMembersList(){
         return membersListSize == 0;
     }
 
-    //Returns the size of the books list
+    // [11] Returns the size of the books list
     public int sizeBooksList(){
         return booksListSize;
     }
-    //Returns the size of the members list
+    // [12] Returns the size of the members list
     public int sizeMembersList(){
         return membersListSize;
     }
 
-    //this method to Issue a book to member if it exists, member has less than 10 books issued and is not issued by another member
+    // [13] Issue a book to a member if it exists, member has less than 10 books issued and is not issued by another member
     public boolean issueBook(long bookAccNumber, long cpr){
-        // create two variable with type Book & LibMember to access the methods and variable
         Book newBook ;
         LibMember newMember;
-        // also creating two variable named getBookIndex & getMemberIndex , to check if the member & book are in the list
         int getBookIndex = searchBook(bookAccNumber);
         int getMemberIndex = searchMember(cpr);
+
         // checking if the book and member exists or not , if not will return -1
         if (getBookIndex != -1 && getMemberIndex !=-1){
             newBook = booksList.get(getBookIndex);
             newMember = membersList.get(getMemberIndex);
+
             // checking if the issued with other member & the member have book less than 10
             if (newBook.getIssuedTo() == null && newMember.numBooksIssued < 10){
                 newMember.booksIssued[newMember.numBooksIssued] = newBook;
@@ -183,7 +185,7 @@ public class LibrarySystem {
     }
 
 
-    //this method to Return a book from its issued member
+    // [14] Return a book from a member if it exists and is issued by the member
     public boolean returnBook(long bookAccNumber){
         int bookIndex = searchBook(bookAccNumber);
 
@@ -210,42 +212,28 @@ public class LibrarySystem {
         return false;
     }
 
-    //Printing all the books issued by a member currently
+    // [15] Printing all the books issued by a member currently
     public void printBooksIssued(long cpr){
-        // create memIndex variable to check if the member in the list or not
         int memIndex = searchMember(cpr);
-        // variable with type LibMember to access the methods and variable
         LibMember newMember;
+
         if(memIndex != -1){
             newMember = membersList.get(memIndex);
 
-            if (newMember.getNumBooksIssued() == 0)
-                System.out.println("This member don't have any book issued !");
-
+            if (newMember.getNumBooksIssued() == 0) System.out.println("This member don't have any book issued !");
             else {
                 System.out.println("Book Details For CPR "+cpr+" :");
-                // creating for loop and declare newBook with type object to access book methods and print it
                 for (int i =0; i<newMember.getNumBooksIssued();i++) {
                     Book newBook = newMember.getBooksIssued()[i];
-                    System.out.println("---------------------------------");
-                    System.out.println("Title : "+newBook.getTitle());
-                    System.out.println("Author 1 : "+newBook.getAuthor1());
-                    System.out.println("Author 2 : "+newBook.getAuthor2());
-                    System.out.println("Publisher : "+newBook.getPublisher());
-                    System.out.println("Accession Number: "+newBook.getAccessionNum());
-                    System.out.println("ISBN : "+newBook.getIsbn());
-                    System.out.println("Year Publication : "+newBook.getYearPublication());
-                    System.out.println("--------------------------------");
+                    utils.printBookDetails(newBook);
                 }
             }
         }
-        else
-            System.out.println("This member not in the list\n");
+        else System.out.println("This member not in the list\n");
     }
 
-    //check if book is issued to a member
+    // [16] Check if the book is issued by other member
     public boolean isBookIssued(long accNum){
-        // create variable named bookIndex to check if the book in the list or not
         int bookIndex = searchBook(accNum);
         if(bookIndex != -1){
             // this if statement check the issued if not "null" , mean the book not issued with other member else return false

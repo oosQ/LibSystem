@@ -2,9 +2,8 @@ package ProjectItcs214;
 
 import java.util.*;
 
-
 public class Book {
-
+    // [1] Book attributes
     private String title;
     private String author1;
     private String author2;
@@ -14,7 +13,7 @@ public class Book {
     private long accessionNum;
     private LibMember issuedTo = null;
 
-    // Default Constructor
+    // [2] Default Constructor
     public Book(){
         title="";
         author1="";
@@ -24,7 +23,8 @@ public class Book {
         isbn="";
         accessionNum=1001;
     }
-    // Constructor with parameters
+
+    // [3] Parameterized constructor
     public Book(String Title, String Author1 , String Author2 , String Publisher , int YearPublication , String Isbn , long AccessionNum){
         if(Isbn.length()==13 && AccessionNum>=1001){
             title=Title;
@@ -39,6 +39,7 @@ public class Book {
         }
     }
 
+    // [4] setter & getter for attributes
     public String getTitle() {
         return title;
     }
@@ -110,6 +111,8 @@ public class Book {
         this.issuedTo = issuedTo;
     }
 
+    // [5] Override equals method to compare two book objects
+    @Override
     public boolean equals(Object BOOK){
         if(BOOK==null || getClass() != BOOK.getClass())
             return false;
@@ -125,7 +128,7 @@ public class Book {
                 Objects.equals(issuedTo,book.issuedTo);
     }
 
-    // Override toString method to display book information
+    // [6] Override toString method to display book information
     @Override
     public String toString() {
 	        return "Book information: \n" +
